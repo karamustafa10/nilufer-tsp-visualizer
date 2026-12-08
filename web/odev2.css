@@ -31,6 +31,12 @@ html, body {
   background: rgba(14, 21, 18, 0.88);
 }
 
+.top-actions {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
 .eyebrow {
   margin: 0;
   font-size: 0.72rem;

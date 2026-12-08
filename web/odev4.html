@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ödev 4 – ACO ile En Kısa Yol</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="odev4.css" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="eyebrow">Ödev 4</p>
+      <h1>Karınca Kolonisi ile En Kısa Yol</h1>
+    </div>
+    <div class="top-actions">
+      <a class="btn ghost" href="odev3.html">Ödev 3</a>
+      <a class="btn ghost" href="index.html">Tüm algoritmalara dön</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <article class="panel">
+      <section>
+        <h2>1) Problem</h2>
+        <p>
+          Ağırlıklı graf üzerinde <strong>A</strong> düğümünden <strong>E</strong>
+          düğümüne giden en kısa yol, Karınca Koloni Algoritması (ACO) ile bulunur.
+          5 iterasyon sonunda en kısa yol ve toplam maliyet raporlanır.
+        </p>
+        <ul>
+          <li><strong>Düğümler:</strong> A, B, C, D, E</li>
+          <li><strong>Başlangıç / hedef:</strong> A → E</li>
+          <li><strong>Amaç:</strong> toplam mesafe maliyetini minimize etmek</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>2) ACO Eşlemesi</h2>
+        <table>
+          <thead>
+            <tr><th>ACO bileşeni</th><th>En kısa yol karşılığı</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Graf kenarı</td><td>Ağırlıklı yol (mesafe)</td></tr>
+            <tr><td>Feromon (τ)</td><td>Kenarın tercih edilme eğilimi</td></tr>
+            <tr><td>Sezgisel (η)</td><td>1 / mesafe</td></tr>
+            <tr><td>Karınca turu</td><td>A’dan E’ye bir yol</td></tr>
+            <tr><td>Tur kalitesi</td><td>Yol maliyeti (düşük olan daha iyi)</td></tr>
+            <tr><td>Buharlaşma (ρ)</td><td>Eski feromonun yarıya inmesi (0.5)</td></tr>
+          </tbody>
+        </table>
+        <p>
+          Seçim olasılığı:
+          <code>P(i→j) ∝ τ<sub>ij</sub><sup>α</sup> · η<sub>ij</sub><sup>β</sup></code>
+        </p>
+        <p class="params" id="params-line">Parametreler yükleniyor…</p>
+      </section>
+
+      <section>
+        <h2>3) Kodlanarak Çözüm</h2>
+        <p>
+          Algoritma Python ile kodlandı
+          (<code>algorithms/aco_shortest_path.py</code>). Sağdaki grafikte kenar
+          kalınlığı feromon miktarını, altın çizgi ise şimdiye kadarki en iyi yolu gösterir.
+        </p>
+        <p id="result-line" class="result">Sonuç bekleniyor…</p>
+        <p class="links">
+          Kaynak:
+          <a href="https://github.com/karamustafa10/nilufer-tsp-visualizer" target="_blank" rel="noopener">GitHub</a>
+          ·
+          <a href="https://karamustafa10.github.io/nilufer-tsp-visualizer/odev4.html" target="_blank" rel="noopener">Canlı demo</a>
+        </p>
+      </section>
+    </article>
+
+    <aside class="viz">
+      <div class="viz-bar">
+        <button id="btn-play" class="btn primary" type="button">Duraklat</button>
+        <label class="slider-wrap">
+          <span id="frame-label">1 / 1</span>
+          <input id="frame-slider" type="range" min="0" max="0" value="0" />
+        </label>
+      </div>
+      <div class="stats" id="stats-line">Yükleniyor…</div>
+      <div class="chart-wrap">
+        <canvas id="graph-canvas" width="720" height="420" aria-label="ACO graf animasyonu"></canvas>
+      </div>
+      <div class="legend">
+        <span><i class="swatch pher"></i> Feromon (kalınlık)</span>
+        <span><i class="swatch best"></i> En iyi yol</span>
+        <span><i class="swatch start"></i> Başlangıç / hedef</span>
+      </div>
+      <div class="table-wrap">
+        <table id="ants-table">
+          <thead>
+            <tr>
+              <th>Karınca</th>
+              <th>Yol</th>
+              <th>Maliyet</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p id="chart-meta" class="map-meta">Grafik yükleniyor…</p>
+    </aside>
+  </main>
+
+  <script src="odev4.js"></script>
+</body>
+</html>

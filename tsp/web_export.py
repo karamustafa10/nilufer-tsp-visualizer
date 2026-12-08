@@ -266,3 +266,66 @@ def write_odev3_data(
         encoding="utf-8",
     )
     return data_path
+
+
+def write_odev4_data(
+    graph: Any,
+    best_path: list[str],
+    best_cost: float,
+    logs: list[Any],
+    elapsed_sec: float,
+    out_dir: Path,
+    params: dict[str, Any] | None = None,
+) -> Path:
+    """Odev 4 sayfasi icin ACO en kisa yol animasyon verisi."""
+    from algorithms.aco_shortest_path import pheromone_table
+
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    frames = []
+    for log in logs:
+        frames.append(
+            {
+                "iteration": int(log.iteration),
+                "best_path": list(log.best_path),
+                "best_cost": float(log.best_cost),
+                "ants": [
+                    {
+                        "id": int(ant.ant_id),
+                        "path": list(ant.path),
+                        "cost": float(ant.cost),
+                        "reached": bool(ant.path and ant.path[-1] == "E"),
+                    }
+                    for ant in log.ants
+                ],
+                "pheromone": pheromone_table(log.pheromone, graph),
+            }
+        )
+
+    payload = {
+        "interval_ms": 900,
+        "params": params
+        or {
+            "n_ants": 3,
+            "n_iterations": 5,
+            "alpha": 1.0,
+            "beta": 2.0,
+            "rho": 0.5,
+            "tau0": 1.0,
+            "q": 1.0,
+            "seed": 42,
+        },
+        "problem": graph.to_dict(),
+        "final_path": list(best_path),
+        "final_cost": float(best_cost),
+        "final_iterations": int(logs[-1].iteration) if logs else 0,
+        "elapsed_sec": float(elapsed_sec),
+        "frames": frames,
+    }
+    data_path = out_dir / "odev4-data.json"
+    data_path.write_text(
+        json.dumps(payload, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+    return data_path

@@ -16,6 +16,10 @@ Buradan bakabilirsiniz (kurulum gerekmez):
 
 **https://karamustafa10.github.io/nilufer-tsp-visualizer/odev3.html**
 
+Ödev 4 (ACO ile En Kısa Yol) sayfası:
+
+**https://karamustafa10.github.io/nilufer-tsp-visualizer/odev4.html**
+
 ## Algoritmalar
 
 | Algoritma | Kısa ad |
@@ -51,6 +55,12 @@ py -3 main.py --export-only
 
 ```powershell
 py -3 main.py --export-odev3
+```
+
+Ödev 4 verisi:
+
+```powershell
+py -3 main.py --export-odev4
 ```
 
 Yerel arayüz: `http://127.0.0.1:8765/index.html` — durdurmak için `Ctrl+C`.
